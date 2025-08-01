@@ -1,0 +1,33 @@
+{
+  "manifest_version": 3,
+  "name": "Google Calendar Hide Unaccepted Events",
+  "version": "1.0",
+  "description": "Esconde e mostra eventos não aceitos no Google Calendar",
+  "permissions": ["activeTab", "scripting"],
+  "host_permissions": ["https://calendar.google.com/*"],
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "images/icon16.png",
+      "48": "images/icon48.png",
+      "128": "images/icon128.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://calendar.google.com/*"],
+      "js": ["content.js"]
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["images/*"],
+      "matches": ["https://calendar.google.com/*"]
+    }
+  ],
+  "icons": {
+    "16": "images/icon16.png",
+    "48": "images/icon48.png",
+    "128": "images/icon128.png"
+  }
+}
